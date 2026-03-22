@@ -1,0 +1,26 @@
+Feature Name,Feature Type,Target Column,Unique Identifier,Ordinal Order
+ID,discrete,False,True,{}
+LIMIT_BAL,continuous,False,False,{}
+SEX,nominal,False,False,{}
+EDUCATION,nominal,False,False,{}
+MARRIAGE,nominal,False,False,{}
+AGE,continuous,False,False,{}
+PAY_0,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+PAY_2,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+PAY_3,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+PAY_4,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+PAY_5,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+PAY_6,nominal,False,False,"{-2: 1, -1: 2, 0: 3, 1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9, 7: 10, 8: 11, 9: 12}"
+BILL_AMT1,continuous,False,False,{}
+BILL_AMT2,continuous,False,False,{}
+BILL_AMT3,continuous,False,False,{}
+BILL_AMT4,continuous,False,False,{}
+BILL_AMT5,continuous,False,False,{}
+BILL_AMT6,continuous,False,False,{}
+PAY_AMT1,continuous,False,False,{}
+PAY_AMT2,continuous,False,False,{}
+PAY_AMT3,continuous,False,False,{}
+PAY_AMT4,continuous,False,False,{}
+PAY_AMT5,continuous,False,False,{}
+PAY_AMT6,continuous,False,False,{}
+default payment next month,nominal,True,False,{}
