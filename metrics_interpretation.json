@@ -1,0 +1,69 @@
+{
+  "metric_interpretation_matrix": {
+    "Missing %":[
+      { "condition": "value == 0", "interpretation": "Complete data", "action": "No action needed." },
+      { "condition": "0 < value <= 5", "interpretation": "Minor missingness", "action": "Safe for simple imputation (mean/median/mode)." },
+      { "condition": "5 < value <= 30", "interpretation": "Moderate missingness", "action": "Needs predictive imputation (KNN, iterative)." },
+      { "condition": "30 < value <= 50", "interpretation": "High missingness", "action": "Create a 'Missing' indicator column; impute carefully." },
+      { "condition": "value > 50", "interpretation": "Severe missingness", "action": "Highly sparse; strong candidate to drop feature." }
+    ],
+    "Unique Count":[
+      { "condition": "value == 1", "interpretation": "Constant feature", "action": "Zero variance. Drop feature." },
+      { "condition": "value == 2", "interpretation": "Binary feature", "action": "Map to 0/1 or boolean." },
+      { "condition": "2 < value <= 15", "interpretation": "Low cardinality", "action": "Ideal for One-Hot Encoding." },
+      { "condition": "15 < value < total_rows", "interpretation": "High cardinality", "action": "Requires Target Encoding or Embeddings." },
+      { "condition": "value == total_rows", "interpretation": "Unique Identifier", "action": "100% distinct (e.g., IDs). Drop before modeling." }
+    ],
+    "Distribution Shape":[
+      { "condition": "value == 'Normal' or value == 'Gaussian'", "interpretation": "Symmetrical (Bell curve)", "action": "Ideal for linear models (Linear/Logistic Regression)." },
+      { "condition": "value == 'Uniform'", "interpretation": "Flat distribution", "action": "No central tendency; equal probabilities." },
+      { "condition": "value == 'Bimodal' or value == 'Multimodal'", "interpretation": "Multiple peaks", "action": "Indicates hidden sub-groups; consider clustering." },
+      { "condition": "value == 'Exponential'", "interpretation": "Heavy tail", "action": "Requires log or power transformation." }
+    ],
+    "Skewness":[
+      { "condition": "value < -1.0", "interpretation": "Highly Left-Skewed", "action": "Long left tail. Apply power/exponential transform." },
+      { "condition": "-1.0 <= value < -0.5", "interpretation": "Moderately Left-Skewed", "action": "Slight left tail. May not require transformation." },
+      { "condition": "-0.5 <= value <= 0.5", "interpretation": "Approximately Symmetrical", "action": "Normal-like. Safe for standard algorithms." },
+      { "condition": "0.5 < value <= 1.0", "interpretation": "Moderately Right-Skewed", "action": "Slight right tail. May not require transformation." },
+      { "condition": "value > 1.0", "interpretation": "Highly Right-Skewed", "action": "Long right tail. Apply Log or Square Root transform." }
+    ],
+    "Variance":[
+      { "condition": "value == 0", "interpretation": "Constant", "action": "No spread. Drop feature." },
+      { "condition": "value > 0", "interpretation": "Scale-dependent spread", "action": "Cannot be interpreted in isolation. Standardize data (Z-score) before using in distance-based ML." }
+    ],
+    "CV %":[
+      { "condition": "mean == 0", "interpretation": "Invalid calculation", "action": "CV cannot be calculated. Rely on absolute variance." },
+      { "condition": "value < 10", "interpretation": "Low relative variance", "action": "Highly stable feature." },
+      { "condition": "10 <= value <= 100", "interpretation": "Moderate/High relative variance", "action": "Normal spread of data." },
+      { "condition": "value > 100", "interpretation": "Extremely high variance", "action": "Highly volatile; usually implies extreme outliers." }
+    ],
+    "Zero Inflation %":[
+      { "condition": "value == 0", "interpretation": "No zero inflation", "action": "Standard continuous distribution." },
+      { "condition": "0 < value <= 10", "interpretation": "Minor zero presence", "action": "Normal for many real-world metrics." },
+      { "condition": "10 < value <= 50", "interpretation": "Moderate zero inflation", "action": "Standard regression may struggle slightly." },
+      { "condition": "value > 50", "interpretation": "Highly zero-inflated", "action": "Sparse data. Split into Binary (Is_Zero) + Continuous." }
+    ],
+    "Entropy":[
+      { "condition": "value == 0", "interpretation": "Zero information", "action": "Only one category exists. Drop feature." },
+      { "condition": "0 < value < 0.5", "interpretation": "Low diversity", "action": "Highly predictable; dominated by 1 or 2 categories." },
+      { "condition": "0.5 <= value < 0.9", "interpretation": "Moderate diversity", "action": "Good mix of categories. Strong predictive potential." },
+      { "condition": "value >= 0.9", "interpretation": "High diversity / Uniform", "action": "Categories are almost equally distributed." }
+    ],
+    "Dominance %":[
+      { "condition": "value == 100", "interpretation": "Constant feature", "action": "Only one value exists. Drop feature." },
+      { "condition": "95 <= value < 100", "interpretation": "Quasi-constant / Highly imbalanced", "action": "Almost constant. High risk of overfitting; consider dropping." },
+      { "condition": "50 <= value < 95", "interpretation": "Majority class present", "action": "Clear dominant category, but minority classes exist." },
+      { "condition": "value < 50", "interpretation": "No majority class", "action": "Well-balanced categorical distribution." }
+    ],
+    "Outliers %":[
+      { "condition": "value == 0", "interpretation": "No extreme values", "action": "Clean distribution." },
+      { "condition": "0 < value <= 5", "interpretation": "Normal outlier rate", "action": "Expected in standard distributions. Safe to keep." },
+      { "condition": "5 < value <= 15", "interpretation": "Moderate outliers", "action": "Investigate for data entry errors or natural heavy tails." },
+      { "condition": "value > 15", "interpretation": "Severe outliers", "action": "Highly skewed. Requires robust scaling or capping (Winsorization)." }
+    ],
+    "Gap Analysis (Broken)":[
+      { "condition": "value == 0 or value == false", "interpretation": "Continuous sequence", "action": "Ordering is perfectly intact." },
+      { "condition": "value > 0 or value == true", "interpretation": "Broken sequence / Gaps exist", "action": "Investigate for system downtime, missing records, or censored data." }
+    ]
+  }
+}
